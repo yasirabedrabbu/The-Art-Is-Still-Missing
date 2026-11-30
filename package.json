@@ -3,6 +3,7 @@
   "private": true,
   "scripts": {
     "sfx": "node tools/make-sfx.mjs",
+    "typecheck": "tsc --noEmit",
     "studio": "remotion studio src/index.ts",
     "render": "remotion render src/index.ts Film out/raw.mp4 --codec=h264 --crf=16 --pixel-format=yuv420p --image-format=jpeg --jpeg-quality=95 --audio-codec=aac --audio-bitrate=320k --concurrency=4 --overwrite"
   },
