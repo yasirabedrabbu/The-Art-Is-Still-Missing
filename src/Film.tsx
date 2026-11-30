@@ -35,6 +35,12 @@ const STICKER_TRIGGERS: { word: string; image: string; side: 'left' | 'right' }[
   { word: 'security', image: 'crt', side: 'left' },
   { word: 'reward', image: 'cork', side: 'right' },
   { word: 'missing', image: 'dust', side: 'left' },
+  { word: 'museum', image: 'court', side: 'right' },
+  { word: 'gallery', image: 'frame', side: 'left' },
+  { word: 'painting', image: 'dust', side: 'right' },
+  { word: 'dutch room', image: 'court', side: 'left' },
+  { word: 'footage', image: 'crt', side: 'right' },
+  { word: 'cctv', image: 'crt', side: 'right' },
 ];
 
 // ---------- layout: cuts land on SRT cues, dissolves overlap, no repeated move twice in a row ----------
@@ -181,11 +187,16 @@ const Outro: React.FC = () => {
       </div>
       <div style={{ position: 'relative', width: 1180, padding: '58px 80px', background: 'rgba(7,9,10,.9)', border: `1px solid rgba(227,162,79,.5)`, boxShadow: '0 25px 100px #000', transform: `translateY(${(1 - inA) * 28}px)` }}>
         <ArchiveMark progress={inA} />
-        <div style={{ fontFamily, fontSize: 18, letterSpacing: 6, color: THEME.amber }}>END OF FILE · ARCHIVE 001</div>
-        <div style={{ marginTop: 20, fontFamily, fontSize: 64, letterSpacing: 7, color: THEME.white }}>THE CASE REMAINS OPEN</div>
-        <div style={{ marginTop: 24, fontFamily, fontSize: 23, letterSpacing: 3, color: THEME.white, opacity: .72 }}>Follow the evidence. Question the silence.</div>
-        <div style={{ height: 3, marginTop: 34, background: 'rgba(242,238,230,.18)' }}><div style={{ height: '100%', width: `${Math.min(100, f * 2.5)}%`, background: THEME.amber }} /></div>
-        <div style={{ marginTop: 28, fontFamily, fontSize: 21, letterSpacing: 5, color: THEME.amber }}>SUBSCRIBE · STAY CURIOUS</div>
+        <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily, fontSize: 16, letterSpacing: 5, color: THEME.amber }}>
+          <span>END OF FILE</span><span>ARCHIVE 001 · 07 PARTS</span>
+        </div>
+        <div style={{ marginTop: 25, fontFamily, fontSize: 22, letterSpacing: 6, color: THEME.white, opacity: .7 }}>THE ART IS STILL MISSING</div>
+        <div style={{ marginTop: 12, fontFamily, fontSize: 76, letterSpacing: 5, lineHeight: 1, color: THEME.white }}>CASE<br />UNRESOLVED.</div>
+        <div style={{ marginTop: 26, fontFamily, fontSize: 22, letterSpacing: 2, color: THEME.white, opacity: .72 }}>Some questions survive the evidence.</div>
+        <div style={{ height: 3, marginTop: 32, background: 'rgba(242,238,230,.18)' }}><div style={{ height: '100%', width: `${Math.min(100, f * 3.4)}%`, background: THEME.amber, boxShadow: '0 0 14px rgba(227,162,79,.7)' }} /></div>
+        <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 25, fontFamily, fontSize: 17, letterSpacing: 4, color: THEME.amber }}>
+          <span>FOLLOW THE EVIDENCE</span><span>SUBSCRIBE · STAY CURIOUS</span>
+        </div>
       </div>
     </AbsoluteFill>
   );
@@ -225,9 +236,9 @@ const Soundtrack: React.FC<{ jolts: number[]; G: (p: number, t: number) => numbe
   return (<>
     <Bed file="room" from={0} len={TOTAL} vol={() => MIX.room} />
     {/* Dedicated transitions: the added intro/outro have their own audible punctuation. */}
-    <Sequence from={Math.round(.35 * FPS)}><Audio src={staticFile('sfx/boom.wav')} volume={.16} /></Sequence>
-    <Sequence from={Math.round(2.35 * FPS)}><Audio src={staticFile('sfx/lowtone.wav')} volume={.12} /></Sequence>
-    <Sequence from={TOTAL - Math.round(2.6 * FPS)}><Audio src={staticFile('sfx/lownote.wav')} volume={.18} /></Sequence>
+    <Sequence from={Math.round(.35 * FPS)}><Audio src={staticFile('sfx/boom.wav')} volume={.28} /></Sequence>
+    <Sequence from={Math.round(2.35 * FPS)}><Audio src={staticFile('sfx/lowtone.wav')} volume={.2} /></Sequence>
+    <Sequence from={TOTAL - Math.round(2.6 * FPS)}><Audio src={staticFile('sfx/lownote.wav')} volume={.3} /></Sequence>
     <Sequence from={0}>
       <Audio src={staticFile('sfx/droneA.wav')} loop loopVolumeCurveBehavior="extend"
         volume={f => MIX.music * Math.min(1, f / 180) * duck(f) * interpolate(f, [ps7, ps7 + 150], [1, 0], C)} />
