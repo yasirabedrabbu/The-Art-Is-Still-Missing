@@ -49,7 +49,7 @@ for (const [k, p] of Object.entries(IMG)) {
 for (const [k, p] of Object.entries(CLIP)) {
   const f = pick(p, '.mp4'); if (!f) { console.error('MISSING clip', k, p); continue; }
   run('ffmpeg', ['-v', 'error', '-y', '-i', f, '-an', '-vf',
-    'scale=1920:1080:flags=lanczos,minterpolate=fps=60:mi_mode=mci:mc_mode=aobmc:vsbmc=1,unsharp=5:5:.5',
+    'scale=1920:1080:flags=lanczos,fps=60',
     '-c:v', 'libx264', '-crf', '14', '-pix_fmt', 'yuv420p', `public/clip/${k}.mp4`]);
 }
 console.log('prep done');
