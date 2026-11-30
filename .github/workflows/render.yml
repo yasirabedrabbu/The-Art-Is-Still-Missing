@@ -35,6 +35,15 @@ jobs:
       - name: Validate project
         run: npm run typecheck
 
+      - name: Validate media assets
+        run: |
+          test -f public/logo.svg
+          test -f public/img/court.jpg
+          test -f public/img/museum.jpg || echo "Warning: public/img/museum.jpg not found; museum sticker will use its fallback image"
+          test -f public/clip/foggy.mp4
+          test -f public/voice/p1.mp3
+          test -f public/srt/p1.srt
+
       - name: Generate sound effects + music
         run: npm run sfx
 
