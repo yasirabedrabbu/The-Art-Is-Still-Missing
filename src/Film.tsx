@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { AbsoluteFill, Audio, Easing, Sequence, cancelRender, continueRender, delayRender, interpolate, staticFile, useCurrentFrame } from 'remotion';
+import { AbsoluteFill, Audio, Easing, Img, Sequence, cancelRender, continueRender, delayRender, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { loadFont } from '@remotion/google-fonts/Inter';
 import { BEDS, DISS, FPS, JOLTS, LEAD, MIX, Move, PARTS, SFX, SHOW_CAPTIONS, TEXTS, THEME, TOTAL, Txt, isClip, partFrames, partStart } from './config';
 import { C, Look } from './fx';
@@ -12,7 +12,11 @@ type Cue = { s: number; e: number; text: string };
 const parseSrt = (raw: string): Cue[] => raw.replace(/^\uFEFF/, '').trim().split(/\r?\n\r?\n/).map(b => {
   const l = b.split(/\r?\n/); const m = l[1]?.match(/(\d+):(\d+):(\d+),(\d+) --> (\d+):(\d+):(\d+),(\d+)/);
   if (!m) return null;
-  return { s: +m[1] * 3600 + +m[2] * 60 + +m[3] + +m[4] / 1000, e: +m[5] * 3600 + +m[6] * 60 + +m[7] + +m[8] / 1000, text: l.slice(2).join(' ') };
+  return {
+    s: +m[1] * 3600 + +m[2] * 60 + +m[3] + +m[4] / 1000,
+    e: +m[5] * 3600 + +m[6] * 60 + +m[7] + +m[8] / 1000,
+    text: l.slice(2).join('\n').replace(/<[^>]+>/g, '').trim(),
+  };
 }).filter(Boolean) as Cue[];
 const useCues = () => {
   const [cues, set] = useState<Cue[][] | null>(null);
@@ -24,6 +28,14 @@ const useCues = () => {
   return cues;
 };
 const snap = (cues: Cue[], t: number, tol = .25) => { let b = t, d = tol; for (const c of cues) { const x = Math.abs(c.s - t); if (x < d) { d = x; b = c.s; } } return b; };
+const STICKER_TRIGGERS: { word: string; image: string; side: 'left' | 'right' }[] = [
+  { word: '81 minutes', image: 'court', side: 'right' },
+  { word: 'empty frame', image: 'frame', side: 'left' },
+  { word: 'break-in', image: 'doorway', side: 'right' },
+  { word: 'security', image: 'crt', side: 'left' },
+  { word: 'reward', image: 'cork', side: 'right' },
+  { word: 'missing', image: 'dust', side: 'left' },
+];
 
 // ---------- layout: cuts land on SRT cues, dissolves overlap, no repeated move twice in a row ----------
 const FLIP: Record<Move, Move> = { panL: 'panR', panR: 'panL', slideL: 'slideR', slideR: 'slideL', push: 'pull', pull: 'push', macro: 'macro' };
@@ -69,9 +81,43 @@ const Label: React.FC<{ t: Txt }> = ({ t }) => {
 };
 const Captions: React.FC<{ cues: Cue[][] }> = ({ cues }) => {
   const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
   const pi = partStart.reduce((a, s, i) => (f >= s ? i : a), 0), t = (f - partStart[pi]) / FPS;
   const c = cues[pi].find(x => t >= x.s && t <= x.e);
-  return c ? <AbsoluteFill style={{ justifyContent: 'flex-end', alignItems: 'center', paddingBottom: 60 }}><div style={{ fontFamily, fontSize: 40, color: THEME.white, textShadow: '0 2px 12px #000' }}>{c.text}</div></AbsoluteFill> : null;
+  if (!c) return null;
+  const words = c.text.split(/\s+/).filter(Boolean);
+  const total = words.reduce((n, w) => n + w.length + 2, 0);
+  let acc = 0;
+  const bounds = words.map(w => {
+    const start = acc / total;
+    acc += w.length + 2;
+    return [start, acc / total] as const;
+  });
+  const progress = interpolate(t, [c.s, c.e], [0, 1], C);
+  const local = f - Math.floor((partStart[pi] + c.s * FPS - 5));
+  const alpha = interpolate(t, [c.e, c.e + .2], [1, 0], C);
+  const sticker = STICKER_TRIGGERS.find(x => c.text.toLowerCase().includes(x.word));
+  return (
+    <>
+      <AbsoluteFill style={{ justifyContent: 'flex-end', alignItems: 'center', padding: '0 110px 84px', pointerEvents: 'none', opacity: alpha }}>
+        <div style={{ maxWidth: 1560, textAlign: 'center', fontFamily, fontWeight: 500, fontSize: 48, lineHeight: '1.35', letterSpacing: '.02em' }}>
+          {words.map((w, i) => {
+          const a = spring({ frame: local - i * 2, fps, config: { damping: 16, stiffness: 170, mass: .7 } });
+          const active = progress >= bounds[i][0] && progress < bounds[i][1];
+          const past = progress >= bounds[i][1];
+          return <span key={`${w}-${i}`} style={{
+            display: 'inline-block', marginRight: 14,
+            opacity: a * (active || past ? 1 : .45),
+            color: active ? THEME.amber : THEME.white,
+            transform: `translateY(${(1 - a) * 18}px) scale(${active ? 1.07 : 1})`,
+            textShadow: '0 2px 14px rgba(0,0,0,.95), 0 0 2px rgba(0,0,0,.9)',
+          }}>{w}</span>;
+          })}
+        </div>
+      </AbsoluteFill>
+      {sticker && <CaseSticker image={sticker.image} side={sticker.side} />}
+    </>
+  );
 };
 
 // ---------- jolt: quick dip to black ----------
@@ -79,6 +125,91 @@ const Dip: React.FC<{ cuts: number[] }> = ({ cuts }) => {
   const f = useCurrentFrame();
   const o = cuts.reduce((m, c) => Math.max(m, interpolate(f, [c - 24, c - 12, c - 1, c + 12], [0, 1, 1, 0], C)), 0);
   return <AbsoluteFill style={{ background: '#000', opacity: o }} />;
+};
+
+const Intro: React.FC = () => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const title = spring({ frame: f - Math.round(1.1 * fps), fps, config: { damping: 18, stiffness: 120 } });
+  const mark = spring({ frame: f - Math.round(.45 * fps), fps, config: { damping: 16, stiffness: 170 } });
+  const out = interpolate(f, [Math.round(3.35 * fps), Math.round(4 * fps)], [1, 0], C);
+  return (
+    <AbsoluteFill style={{ opacity: out, background: '#07090a', overflow: 'hidden' }}>
+      <AbsoluteFill style={{ background: 'radial-gradient(circle at 50% 42%, #243238 0%, #0b1113 42%, #030506 100%)' }} />
+      <AbsoluteFill style={{ background: 'repeating-linear-gradient(0deg, rgba(227,162,79,.025) 0 1px, transparent 1px 7px), linear-gradient(120deg, rgba(4,8,10,.88), rgba(4,8,10,.35), rgba(4,8,10,.92))' }} />
+      <div style={{ position: 'absolute', left: 86, top: 62, fontFamily, fontSize: 18, letterSpacing: 5, color: THEME.amber, opacity: mark }}>
+        UNSEALED ARCHIVE / CASE FILE
+      </div>
+      <div style={{ position: 'absolute', right: 86, top: 62, fontFamily, fontSize: 16, letterSpacing: 3, color: THEME.white, opacity: mark * .65 }}>FILE 001 · 07 PARTS</div>
+      <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'center', textAlign: 'center' }}>
+        <div style={{ opacity: title, transform: `translateY(${(1 - title) * 30}px)` }}>
+          <ArchiveMark progress={mark} />
+          <div style={{ fontFamily, fontSize: 22, letterSpacing: 10, color: THEME.amber, marginBottom: 26 }}>THE UNSOLVED FILE</div>
+          <div style={{ fontFamily, fontWeight: 500, fontSize: 92, lineHeight: 1.05, letterSpacing: 7, color: THEME.white, textShadow: '0 5px 30px #000' }}>
+            THE ART IS<br />STILL MISSING
+          </div>
+          <div style={{ width: 180, height: 2, background: THEME.amber, margin: '34px auto 24px', transform: `scaleX(${title})` }} />
+          <div style={{ fontFamily, fontSize: 20, letterSpacing: 5, color: THEME.white, opacity: .72 }}>A CASE FILE IN SEVEN PARTS</div>
+        </div>
+      </AbsoluteFill>
+      <div style={{ position: 'absolute', left: 86, bottom: 72, fontFamily, fontSize: 16, letterSpacing: 3, color: THEME.white, opacity: mark * .7 }}>SEARCH · CAUTION · EXPLAIN</div>
+      <div style={{ position: 'absolute', right: 86, bottom: 72, fontFamily, fontSize: 16, letterSpacing: 3, color: THEME.amber, opacity: mark * .7 }}>01 / 03</div>
+      <div style={{ position: 'absolute', bottom: 34, width: '100%', textAlign: 'center', fontFamily, fontSize: 15, letterSpacing: 3, color: THEME.white, opacity: .5 }}>
+        EVIDENCE FIRST · RUMORS LAST
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+const ArchiveMark: React.FC<{ progress: number }> = ({ progress }) => (
+  <div style={{ width: 150, height: 118, margin: '0 auto 28px', opacity: progress, transform: `translateY(${(1 - progress) * 18}px) scale(${.7 + progress * .3})`, filter: 'drop-shadow(0 8px 18px rgba(0,0,0,.55))' }}>
+    <Img src={staticFile('logo.svg')} style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+  </div>
+);
+
+const Outro: React.FC = () => {
+  const f = useCurrentFrame();
+  const { durationInFrames } = useVideoConfig();
+  const inA = interpolate(f, [0, 24], [0, 1], C);
+  const outA = interpolate(f, [durationInFrames - 30, durationInFrames], [1, 0], C);
+  const a = inA * outA;
+  return (
+    <AbsoluteFill style={{ opacity: a, background: '#050708', justifyContent: 'center', alignItems: 'center', textAlign: 'center', overflow: 'hidden' }}>
+      <Img src={staticFile('img/frame.jpg')} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', filter: 'brightness(.12) blur(2px)' }} />
+      <div style={{ position: 'absolute', width: 760, height: 760, border: `1px solid rgba(227,162,79,.3)`, borderRadius: '50%', transform: `rotate(${f * 1.4}deg) scale(${.9 + inA * .1})`, opacity: inA }}>
+        <div style={{ position: 'absolute', top: -7, left: '50%', width: 14, height: 14, borderRadius: '50%', background: THEME.amber, boxShadow: '0 0 28px 8px rgba(227,162,79,.35)' }} />
+      </div>
+      <div style={{ position: 'relative', width: 1180, padding: '58px 80px', background: 'rgba(7,9,10,.9)', border: `1px solid rgba(227,162,79,.5)`, boxShadow: '0 25px 100px #000', transform: `translateY(${(1 - inA) * 28}px)` }}>
+        <ArchiveMark progress={inA} />
+        <div style={{ fontFamily, fontSize: 18, letterSpacing: 6, color: THEME.amber }}>END OF FILE · ARCHIVE 001</div>
+        <div style={{ marginTop: 20, fontFamily, fontSize: 64, letterSpacing: 7, color: THEME.white }}>THE CASE REMAINS OPEN</div>
+        <div style={{ marginTop: 24, fontFamily, fontSize: 23, letterSpacing: 3, color: THEME.white, opacity: .72 }}>Follow the evidence. Question the silence.</div>
+        <div style={{ height: 3, marginTop: 34, background: 'rgba(242,238,230,.18)' }}><div style={{ height: '100%', width: `${Math.min(100, f * 2.5)}%`, background: THEME.amber }} /></div>
+        <div style={{ marginTop: 28, fontFamily, fontSize: 21, letterSpacing: 5, color: THEME.amber }}>SUBSCRIBE · STAY CURIOUS</div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+const CaseSticker: React.FC<{ image: string; side?: 'left' | 'right' }> = ({ image, side = 'right' }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const a = spring({ frame: f - 4, fps, config: { damping: 15, stiffness: 150 } });
+  const x = side === 'right' ? 72 : -72;
+  return (
+    <div style={{
+      position: 'absolute', top: '18%', [side]: 70, width: 330, padding: 12,
+      background: 'rgba(239, 228, 198, .96)', color: '#171512',
+      border: '2px solid #171512', boxShadow: '9px 11px 0 rgba(0,0,0,.3)',
+      clipPath: 'polygon(2% 1%, 98% 0, 100% 96%, 94% 100%, 72% 98%, 48% 100%, 25% 98%, 1% 100%, 0 5%)',
+      opacity: a, transform: `translateX(${(1 - a) * x}px) rotate(${side === 'right' ? 3 : -3}deg)`,
+    }}>
+      <div style={{ position: 'absolute', top: 8, left: '50%', width: 22, height: 22, borderRadius: '50%', background: '#9b252b', border: '3px solid #57151a', boxShadow: '0 2px 4px rgba(0,0,0,.5)', zIndex: 2 }} />
+      <div style={{ height: 190, overflow: 'hidden', clipPath: 'polygon(2% 3%, 96% 0, 100% 94%, 94% 100%, 5% 97%, 0 6%)' }}>
+        <Img src={staticFile(`img/${image}.jpg`)} style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'grayscale(.35) contrast(1.12)' }} />
+      </div>
+    </div>
+  );
 };
 
 // ---------- audio ----------
@@ -93,6 +224,10 @@ const Soundtrack: React.FC<{ jolts: number[]; G: (p: number, t: number) => numbe
   const noMusicOnFinalLine = (f: number) => interpolate(f, [finalLine - 130, finalLine - 15], [1, 0], C);
   return (<>
     <Bed file="room" from={0} len={TOTAL} vol={() => MIX.room} />
+    {/* Dedicated transitions: the added intro/outro have their own audible punctuation. */}
+    <Sequence from={Math.round(.35 * FPS)}><Audio src={staticFile('sfx/boom.wav')} volume={.16} /></Sequence>
+    <Sequence from={Math.round(2.35 * FPS)}><Audio src={staticFile('sfx/lowtone.wav')} volume={.12} /></Sequence>
+    <Sequence from={TOTAL - Math.round(2.6 * FPS)}><Audio src={staticFile('sfx/lownote.wav')} volume={.18} /></Sequence>
     <Sequence from={0}>
       <Audio src={staticFile('sfx/droneA.wav')} loop loopVolumeCurveBehavior="extend"
         volume={f => MIX.music * Math.min(1, f / 180) * duck(f) * interpolate(f, [ps7, ps7 + 150], [1, 0], C)} />
@@ -122,6 +257,8 @@ export const Film: React.FC = () => {
         {TEXTS.map((t, i) => <Sequence key={i} from={G(t.p, t.t)} durationInFrames={(t.dur ?? 2) * FPS}><Label t={t} /></Sequence>)}
         {SHOW_CAPTIONS && <Captions cues={cues} />}
         <Dip cuts={jolts} />
+        <Sequence from={0} durationInFrames={Math.round(4 * FPS)}><Intro /></Sequence>
+        <Sequence from={TOTAL - Math.round(3 * FPS)} durationInFrames={Math.round(3 * FPS)}><Outro /></Sequence>
       </Look>
       <Soundtrack jolts={jolts} G={G} />
     </AbsoluteFill>

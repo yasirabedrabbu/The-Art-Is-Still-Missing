@@ -1,8 +1,10 @@
 export const FPS = 60, W = 1920, H = 1080;
+export const INTRO_SEC = 4, OUTRO_SEC = 3;
+export const INTRO_FRAMES = INTRO_SEC * FPS, OUTRO_FRAMES = OUTRO_SEC * FPS;
 export const GAP = 30;        // 0.5 s dip to black between parts
 export const DISS = 30;       // 0.5 s cross dissolve
 export const LEAD = 6;        // sound first, picture second (frames)
-export const SHOW_CAPTIONS = false; // brief: captions off
+export const SHOW_CAPTIONS = true; // render the supplied SRT captions
 export const LETTERBOX = false;     // true = consistent 2.39:1 bars on the whole video
 
 export const THEME = { amber: '#E3A24F', white: '#F2EEE6' };
@@ -11,8 +13,8 @@ export const MIX = { music: 0.045, room: 0.03 }; // music ~ -27 dB under voice, 
 export const PART_SEC = [91.402, 70.844, 77.871, 79.647, 71.393, 63.869, 125.649]; // from ffprobe
 export const TAIL_SEC = 8; // final silence + one soft low note
 export const partFrames = PART_SEC.map((s, i) => Math.ceil(s * FPS) + (i === 6 ? TAIL_SEC * FPS : 0));
-export const partStart = partFrames.map((_, i) => partFrames.slice(0, i).reduce((a, b) => a + b + GAP, 0));
-export const TOTAL = partFrames.reduce((a, b) => a + b, 0) + GAP * 6;
+export const partStart = partFrames.map((_, i) => INTRO_FRAMES + partFrames.slice(0, i).reduce((a, b) => a + b + GAP, 0));
+export const TOTAL = INTRO_FRAMES + partFrames.reduce((a, b) => a + b, 0) + GAP * 6 + OUTRO_FRAMES;
 
 export type Move = 'push' | 'pull' | 'slideL' | 'slideR' | 'panL' | 'panR' | 'macro';
 export interface Shot {
