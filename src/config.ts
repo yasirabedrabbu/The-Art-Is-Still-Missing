@@ -134,7 +134,6 @@ export const TEXTS: Txt[] = [
   { p: 4, t: 0.3, text: '2:45 AM', kind: 'type', color: 'amber' },
   { p: 4, t: 16.8, text: '8:15 AM', kind: 'type', color: 'amber' },
   { p: 4, t: 72.2, text: '$10,000,000 REWARD', kind: 'fade', color: 'amber' },
-  { p: 6, t: 23.0, text: 'If this story pulled you in, subscribe.', kind: 'fade', color: 'white', dur: 3, tiny: true },
   { p: 7, t: 104.1, text: '$10,000,000 REWARD', kind: 'fade', color: 'amber' },
 ];
 

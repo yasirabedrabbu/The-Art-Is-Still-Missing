@@ -159,7 +159,7 @@ const Intro: React.FC = () => {
         </div>
       </AbsoluteFill>
       <div style={{ position: 'absolute', left: 86, bottom: 72, fontFamily, fontSize: 16, letterSpacing: 3, color: THEME.white, opacity: mark * .7 }}>SEARCH · CAUTION · EXPLAIN</div>
-      <div style={{ position: 'absolute', right: 86, bottom: 72, fontFamily, fontSize: 16, letterSpacing: 3, color: THEME.amber, opacity: mark * .7 }}>01 / 03</div>
+      <div style={{ position: 'absolute', right: 86, bottom: 72, fontFamily, fontSize: 16, letterSpacing: 3, color: THEME.amber, opacity: mark * .7 }}>{`01 / ${String(PARTS.length).padStart(2, '0')}`}</div>
       <div style={{ position: 'absolute', bottom: 34, width: '100%', textAlign: 'center', fontFamily, fontSize: 15, letterSpacing: 3, color: THEME.white, opacity: .5 }}>
         EVIDENCE FIRST · RUMORS LAST
       </div>
