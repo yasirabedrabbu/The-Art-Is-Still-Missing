@@ -34,8 +34,6 @@ save('room', loopify(sum(g(lp(noise(22), 140), 6), g(osc(22, 50), .05)), 2), .5)
 save('rain', loopify(env(hp(lp(noise(20), 7000), 800), t => .8 + .2 * Math.sin(t * .9)), 2), .6);
 save('city', loopify(sum(lp(noise(20), 260), g(osc(20, t => 70 + 6 * Math.sin(t * .4)), .02)), 2), .6);
 save('hum', loopify(sum(osc(10, 60), g(osc(10, 120), .5), g(osc(10, 180), .25), g(lp(noise(10), 3000), .02)), 1), .5);
-save('water', loopify(env(lp(noise(22), 700), t => .35 + .65 * (.5 + .5 * Math.sin(t * 2.1 + Math.sin(t * .7)))), 2), .6);
-
 // ---- hits
 const thump = env(osc(.35, t => 85 - 45 * t / .35), t => Math.min(1, t / .01) * Math.exp(-16 * t));
 const click = (k = 1) => g(sum(env(hp(noise(.03), 2500), dec(180)), env(osc(.03, 1900), dec(150))), k);

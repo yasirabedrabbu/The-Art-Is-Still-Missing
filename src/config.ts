@@ -8,7 +8,7 @@ export const SHOW_CAPTIONS = true; // render the supplied SRT captions
 export const LETTERBOX = false;     // true = consistent 2.39:1 bars on the whole video
 
 export const THEME = { amber: '#E3A24F', white: '#F2EEE6' };
-export const MIX = { music: 0.045, room: 0.03 }; // music ~ -27 dB under voice, room tone 3%
+export const MIX = { music: 0.045, room: 0 }; // music ~ -27 dB under voice, room tone off
 
 export const PART_SEC = [91.402, 70.844, 77.871, 79.647, 71.393, 63.869, 125.649]; // from ffprobe
 export const TAIL_SEC = 8; // final silence + one soft low note
@@ -161,5 +161,5 @@ export const BEDS: { file: string; p: number; t0: number; t1: number; g0: number
   { file: 'city', p: 1, t0: 0, t1: 90, g0: .05, g1: .05 },
   { file: 'tick', p: 4, t0: 12.8, t1: 79.6, g0: .02, g1: .11 },  // clock gets louder as hours pass
   { file: 'hum', p: 5, t0: 0, t1: 14.1, g0: .07, g1: .07 },      // CRT hum on monitor shots only
-  { file: 'water', p: 6, t0: 27.7, t1: 39.2, g0: .06, g1: .06 },
+
 ];
