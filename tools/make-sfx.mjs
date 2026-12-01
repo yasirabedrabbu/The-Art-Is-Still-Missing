@@ -28,8 +28,6 @@ const save = (name, x, peak = .85) => {
 
 // ---- music + beds
 const drone = (fs, len = 60) => loopify(sum(...fs.map((f, i) => g(env(osc(len, t => f * (1 + .002 * Math.sin(t * .3 + i))), t => .6 + .4 * Math.sin(t * (.11 + .07 * i) + i)), 1 / (i + 1))), g(lp(noise(len), 180), 3)), 3);
-save('droneA', drone([55, 82.4, 110.3, 164.9]), .6);
-save('droneB', drone([49, 73.4, 98.1]), .4);
 save('room', loopify(sum(g(lp(noise(22), 140), 6), g(osc(22, 50), .05)), 2), .5);
 save('rain', loopify(env(hp(lp(noise(20), 7000), 800), t => .8 + .2 * Math.sin(t * .9)), 2), .6);
 save('city', loopify(sum(lp(noise(20), 260), g(osc(20, t => 70 + 6 * Math.sin(t * .4)), .02)), 2), .6);

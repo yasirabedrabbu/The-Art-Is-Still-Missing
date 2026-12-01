@@ -234,19 +234,10 @@ const Soundtrack: React.FC<{ jolts: number[]; G: (p: number, t: number) => numbe
   const duck = (f: number) => jolts.reduce((m, c) => Math.min(m, 1 - .97 * interpolate(f, [c - 48, c - 36, c + 30, c + 42], [0, 1, 1, 0], C)), 1); // ~1 s near silence
   const noMusicOnFinalLine = (f: number) => interpolate(f, [finalLine - 130, finalLine - 15], [1, 0], C);
   return (<>
-    <Bed file="room" from={0} len={TOTAL} vol={() => MIX.room} />
     {/* Dedicated transitions: the added intro/outro have their own audible punctuation. */}
     <Sequence from={Math.round(.35 * FPS)}><Audio src={staticFile('sfx/boom.wav')} volume={.28} /></Sequence>
     <Sequence from={Math.round(2.35 * FPS)}><Audio src={staticFile('sfx/lowtone.wav')} volume={.2} /></Sequence>
     <Sequence from={TOTAL - Math.round(2.6 * FPS)}><Audio src={staticFile('sfx/lownote.wav')} volume={.3} /></Sequence>
-    <Sequence from={0}>
-      <Audio src={staticFile('sfx/droneA.wav')} loop loopVolumeCurveBehavior="extend"
-        volume={f => MIX.music * Math.min(1, f / 180) * duck(f) * interpolate(f, [ps7, ps7 + 150], [1, 0], C)} />
-    </Sequence>
-    <Sequence from={ps7 - 90}>
-      <Audio src={staticFile('sfx/droneB.wav')} loop loopVolumeCurveBehavior="extend"
-        volume={f => { const a = f + ps7 - 90; return MIX.music * 1.1 * interpolate(f, [0, 240], [0, 1], C) * duck(a) * noMusicOnFinalLine(a); }} />
-    </Sequence>
     {PARTS.map((_, i) => <Sequence key={i} from={partStart[i]}><Audio src={staticFile(`voice/p${i + 1}.mp3`)} /></Sequence>)}
     {SFX.map(([p, t, file, gain], i) => <Sequence key={i} from={Math.max(0, G(p, t) - LEAD)}><Audio src={staticFile(`sfx/${file}.wav`)} volume={gain} /></Sequence>)}
     {BEDS.map((b, i) => { const from = G(b.p, b.t0), len = G(b.p, b.t1) - from;
