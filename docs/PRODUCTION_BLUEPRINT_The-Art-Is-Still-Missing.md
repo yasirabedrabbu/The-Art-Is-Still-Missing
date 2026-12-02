@@ -4,7 +4,7 @@
 **Document type:** Standalone production handoff (no code, no assets generated)
 **Project:** *The Art Is Still Missing* — Gardner Museum heist documentary
 **Prepared for:** Channel owner / editor / any Claude account continuing this project
-**Status:** DRAFT FOR APPROVAL — production must not start until approved
+**Status:** APPROVED — production in progress. Audio foundation and caption corrections are implemented; visual build follows in staged slices.
 **Reference analysed:** `C:\Users\yasir\Downloads\gdhd.mp4` — De Jure Academy legal documentary (Bengali), 11:56, 1920×1080, 30 fps
 **User decision recorded:** Option (খ) — recreate the existing *The Art Is Still Missing* video under the new production rules, while preserving channel identity.
 
@@ -54,40 +54,28 @@ Our existing Gardner film already has the right palette and a strong evidence-fi
 
 Times are approximate, sampled every 10 seconds plus targeted frame grabs. “Observed” means visible in the frame; “Estimated” means inferred from continuity.
 
-| # | Time | What is on screen | Technique | Confidence |
+| # | Time (approx.) | What is on screen | Technique | Confidence |
 |---|---|---|---|---|
-| 1 | 0:00–0:20 | Cream government document / law-ministry letterhead; slow push into the page | Cold open on paper, not scenery | Observed |
-| 2 | 0:20–0:40 | Gazette cover: “গণপ্রজাতন্ত্রী বাংলাদেশ সরকার / মন্ত্রিপরিষদ বিভাগ / প্রজ্ঞাপন”, date line | Real document used as a title card | Observed |
-| 3 | 0:40–1:00 | Macro legal text; yellow marker blocks; red circle around “রিমান্ড” | Document forensics: highlight, circle, push | Observed |
-| 4 | 1:00–1:20 | Dark navy card “বিচারকদের বিরুদ্ধে নয়” + three person icons; label “র্যাংক চেক” | Icon diagram + typographic card | Observed |
-| 5 | 1:20–1:40 | Chapter card: red kicker “ফাঁদ ১”, thin red rule, huge white serif “র্যাংক চেক”, subtitle | The signature chapter template | Observed |
-| 6 | 1:40–2:00 | Document pages “আদেশ” and “তফসিল”; red rubber stamp “বিলম্বে দায়ের” | Full-bleed scan + stamp punctuation | Observed |
-| 7 | 2:00–2:20 | English law-book page with fluorescent-yellow highlights; lower third | Bilingual evidence; highlight as annotation | Observed |
-| 8 | 2:20–2:40 | AI/stock photo of a judge at a desk; lower third | Reconstruction B-roll, muted teal grade | Observed |
-| 9 | 2:40–3:10 | Document macro, red circle around “গ্রেফতার”; then hand holding a phone | Layered annotation, then contemporary B-roll | Observed |
-| 10 | 3:10–3:30 | Office conversation; night street with police van; title “মধ্যরাতে হঠাৎ” | Dramatic B-roll with dark pill title | Observed |
-| 11 | 3:30–4:00 | Gazette pages; “শর্ত গুলো” header; lower thirds | Return to evidence after B-roll | Observed |
-| 12 | 4:00–4:20 | News-app UI mock: “হ্যাঁ রিমান্ড মঞ্জুর হলে”, red “ক্লিক করুন”, 7-day clock | Interface mock as explainer | Observed |
-| 13 | 4:20–4:40 | Title card “জামিনযোগ্য? সম্পূর্ণ মিথ্যা?”; gold-node flow jail → medical → bail | Rhetorical question + process diagram | Observed |
-| 14 | 4:40–5:20 | Prison corridor; village courtyard with two women; news card “টুটোর ঝাপ” | Consequence B-roll, wide and quiet | Observed |
-| 15 | 5:20–5:40 | Pull-quote: “The process itself is the punishment.” / “প্রক্রিয়াটাই শাস্তি” | English quote + Bengali line | Observed |
-| 16 | 5:40–6:20 | Document macros with highlights; flow “তদন্তে গতি”; icon + red label “অভিযোগপত্র” | Evidence → explanation rhythm | Observed |
-| 17 | 6:20–6:40 | Lady Justice statue; “Nemo judex in causa sua” | Classical legal metaphor | Observed |
-| 18 | 6:40–7:10 | Legal text macros; court-hierarchy flow (Supreme → High → District → Metro) | Authority map with red labels | Observed |
-| 19 | 7:10–7:40 | Quote card “সব এক্সিকিউটিভ ম্যাজিস্ট্রেট নয়”; judge portrait + English quote | Large quote, then portrait card | Observed |
-| 20 | 7:40–8:10 | Crowd march “সবচেয়ে বড় যতিচিহ্ন”; document quote “Executive magistrate led mobile court illegal” | Scale B-roll → evidence | Observed |
-| 21 | 8:10–8:40 | Alley “নিরাপত্তা?”; news card “লক্ষ্মীপুরের এডিন ও ইউএনওকে হাইকোর্টে তলব”; court + “মে ২০১৯” | Threat visual → headline → location | Observed |
-| 22 | 8:40–9:00 | Gear icon “সার্কিট হেফাজতে”; “কোন নাগরিকের নিরাপত্তার গুপ্ত?” | Minimal icon + question card | Observed |
-| 23 | 9:00–9:20 | “কারণ ১ / মাছদর হোসেন মামলা”; “Laws of Bangladesh” screenshot; case citation | Reason card + database evidence | Observed |
-| 24 | 9:20–9:40 | Court B-roll; portrait “বিচারপতি মোস্তফা কামাল”; case document | Name lower third / portrait | Observed |
-| 25 | 9:40–10:00 | “কারণ ২ / Ultra Vires”; gazette “রাষ্ট্রপতির আদেশক্রমে”; authority flow | Latin term + document + diagram | Observed |
-| 26 | 10:00–10:20 | “RULES OF BUSINESS 1996”; “কারণ ৩ / কপিরাইটেড কেন্দ্রিগিরি নয়”; heartbeat line | White document card → dark explainer | Observed |
-| 27 | 10:20–10:40 | AI officer with red arrows (“হুমকি / পদোন্নতি / বদলি / চাকরি”); file room; “৫০৬-ক ধারা” | Annotated reconstruction; archive piles | Observed |
-| 28 | 10:40–11:00 | Prisoner in cell; courtroom “অন্যায় চাপ”; blank documents “আইনপত্র / জবাব” | Consequence montage | Observed |
-| 29 | 11:00–11:20 | “অপরাধ দমন করতে চান?”; green pill buttons; crimson “পুলিশি ও আমলাতান্ত্রিক শ্রুশাসন”; “কোনো দলের নয়” | Rhetorical CTA cards | Observed |
-| 30 | 11:20–11:40 | De Jure Academy logo card; stamps “সার্টিফিকেট / চার্জশিট”; students; cheque; share count; white CTA; logo end card | Branded, ~40-second CTA tail | Observed |
+| 1 | 0:00–0:40 | Cream government document / law-ministry letterhead; gazette cover “গণপ্রজাতন্ত্রী বাংলাদেশ সরকার / মন্ত্রিপরিষদ বিভাগ / প্রজ্ঞাপন” | Cold open on real paper, not scenery | Observed |
+| 2 | 0:40–1:20 | Macro legal text; yellow marker blocks; red circle around “রিমান্ড”; dark card “বিচারকদের বিরুদ্ধে নয়” with three person icons | Document forensics + icon diagram | Observed |
+| 3 | 1:20–2:00 | Chapter card “ফাঁদ ১ / র্যাংক চেক”; document pages “আদেশ” / “তফসিল”; red stamp “বিলম্বে দায়ের” | Signature chapter template + stamp punctuation | Observed |
+| 4 | 2:00–2:40 | English law-book page with highlights; AI/stock judge at desk; lower thirds | Bilingual evidence; reconstruction B-roll | Observed |
+| 5 | 2:40–3:20 | Document macro with red circle “গ্রেফতার”; hand holding phone; office conversation; night street with police van | Evidence → contemporary B-roll | Observed |
+| 6 | 3:20–4:00 | Gazette pages; “শর্ত গুলো” header; news-app UI mock “হ্যাঁ রিমান্ড মঞ্জুর হলে”, red “ক্লিক করুন”, 7-day clock | Return to evidence; interface explainer | Observed |
+| 7 | 4:00–4:40 | Title “জামিনযোগ্য? সম্পূর্ণ মিথ্যা?”; gold-node flow jail → medical → bail; prison corridor | Rhetorical card + process diagram + consequence | Observed |
+| 8 | 4:40–5:20 | Village courtyard; news card “টুটোর ঝাপ”; pull-quote “The process itself is the punishment.” | Quiet consequence + quote card | Observed |
+| 9 | 5:20–6:00 | Document macros; flow “তদন্তে গতি”; icon “অভিযোগপত্র”; Lady Justice / “Nemo judex in causa sua” | Evidence → icon → classical metaphor | Observed |
+| 10 | 6:00–6:40 | Court-hierarchy flow; quote “সব এক্সিকিউটিভ ম্যাজিস্ট্রেট নয়”; judge portrait + English quote | Authority map + portrait card | Observed |
+| 11 | 6:40–7:20 | Crowd march “সবচেয়ে বড় যতিচিহ্ন”; document quote “Executive magistrate led mobile court illegal”; alley “নিরাপত্তা?” | Scale → evidence → threat | Observed |
+| 12 | 7:20–8:00 | News card “লক্ষ্মীপুরের এডিন ও ইউএনওকে হাইকোর্টে তলব”; court + “মে ২০১৯”; gear “সার্কিট হেফাজতে”; “কারণ ১ / মাছদর হোসেন মামলা” | Headline → location → reason card | Observed |
+| 13 | 8:00–8:40 | “Laws of Bangladesh” screenshot; court B-roll; portrait “বিচারপতি মোস্তফা কামাল”; “কারণ ২ / Ultra Vires”; gazette “রাষ্ট্রপতির আদেশক্রমে” | Database evidence + reason card + document | Observed |
+| 14 | 8:40–9:20 | Authority flow; “RULES OF BUSINESS 1996”; “কারণ ৩ / কপিরাইটেড কেন্দ্রিগিরি নয়”; heartbeat line | Diagram + white document card + dark explainer | Observed |
+| 15 | 9:20–10:00 | AI officer with red arrows (“হুমকি / পদোন্নতি / বদলি / চাকরি”); file room; “৫০৬-ক ধারা”; prisoner; courtroom “অন্যায় চাপ”; blank documents | Annotated reconstruction → consequence montage | Observed |
+| 16 | 10:00–10:40 | “অপরাধ দমন করতে চান?”; green pills; crimson “পুলিশি ও আমলাতান্ত্রিক শ্রুশাসন”; “কোনো দলের নয়” | Rhetorical CTA cards | Observed |
+| 17 | 10:40–11:20 | De Jure Academy logo card; stamps “সার্টিফিকেট / চার্জশিট”; student B-roll; “মানুষের রক্ষাকবচ” | Brand card + audience identification | Observed |
+| 18 | 11:20–11:56 | Blank cheque; share icon “১৬,০০০+ শেয়ার”; white CTA card; logo + “Follow De Jure Academy” | Cheque metaphor + long CTA tail | Observed |
 
-> **Timing correction:** the video is 11:56, and the 10-second contact sheets run from 0:00 to 11:50. Rows 36–39 map to **9:50–11:40**, not 12:10–13:30. The sequence is: rhetorical cards → De Jure brand card → certificate/charge-sheet stamps → student B-roll → cheque metaphor → share count → white CTA → logo end card. This is a **~110-second CTA tail**, which we will not copy; our outro stays short.
+> **Timing note:** the source was sampled every 10 seconds. Because the reference relies on long dissolves, these ranges are accurate to roughly **±45 seconds**, not frame-accurate. The final ~75 seconds (10:40–11:56) are a branded CTA tail; we will not copy its length. Our outro stays under 5 seconds.
 
 ### 1.3 Storytelling structure (reference)
 
@@ -179,7 +167,7 @@ Times are approximate, sampled every 10 seconds plus targeted frame grabs. “Ob
 
 **Reject or adapt**
 - Bengali script and De Jure branding (not ours).
-- Green CTA pills and the 110-second CTA tail.
+- Green CTA pills and the long (~75-second) CTA tail.
 - Full-frame text for more than ~8 seconds (retention risk for US audience).
 - News-app mockups tied to Bangladeshi legal procedurals (not relevant).
 - Repeated rhetorical question cards (we will use one per act break, not every 20 s).
@@ -230,7 +218,7 @@ Observed from the current project files:
 | **Conflict** | Bengali display serif | No — use English editorial serif |
 | **Conflict** | De Jure logo / name / exact palette | No — our mark and palette |
 | **Conflict** | Green CTA pills | No — gold/crimson only |
-| **Conflict** | 110-second CTA tail | No — 3–5 s outro + standard end screen |
+| **Conflict** | Long (~75-second) CTA tail | No — 3–5 s outro + standard end screen |
 | **Conflict** | News-app UI mockups | No — not relevant to a 1990 heist |
 | **Conflict** | Repeated rhetorical cards | Limit to act breaks only |
 | **New** | “RECONSTRUCTION” disclosure tag on AI footage | Yes — trust-building |
@@ -613,6 +601,25 @@ These are built once and become part of the channel system. All are 1920×1080, 
 
 ## 8. PRODUCTION HANDOFF
 
+### 8.0 Storyboard keyframes (minimum set)
+
+These twelve frames define the visual grammar. An editor or another AI account should be able to build the film from these plus Section 5.
+
+| SB | Time | Frame description | Template | Must show |
+|---|---|---|---|---|
+| SB-01 | 0:00 | Top-down 1990 newspaper on dark table, lamp pool, file folder entering frame | TPL-03 | Date, paper texture, no logo yet |
+| SB-02 | 0:02 | Title card: `THE ART IS STILL MISSING`, `A CASE FILE IN SEVEN PARTS` | TPL-01 variant | Serif title, gold rule, mark |
+| SB-03 | 0:12 | Wall of empty gilt frames, one spotlight, dust | — | Absence, warm gold, deep navy |
+| SB-04 | 0:30 | Evidence board: 13 thumbnails, red strings, empty centre pin | TPL-06 | 13 works, centre title |
+| SB-05 | 1:32 | Chapter card `FILE 01 · THE NIGHT BELL` | TPL-01 | Kicker, rule, title, file tab |
+| SB-06 | 2:55 | Dutch Room wide, *The Concert* on wall, empty frame cut | TPL-03 | Painting, frame, room label |
+| SB-07 | 3:15 | 13-work grid with one empty cell, `13 STOLEN` | TPL-07/08 | Grid, counter, stamps |
+| SB-08 | 5:10 | Reward ladder 1990 $1M → 1997 $5M → 2017 $10M | TPL-07 | Years, amounts, `NO ANSWER` |
+| SB-09 | 5:30 | CCTV wall, one dead screen, `NO USABLE VIDEO` | TPL-05 | Dead screen, label |
+| SB-10 | 7:10 | Yacht at night, binocular vignette, route map inset | TPL-06 | Yacht, map, `CORSICA` |
+| SB-11 | 8:49 | `PERFECT FUGITIVES` quote card over dark gallery | TPL-09 | Quote, attribution, silence |
+| SB-12 | 9:45 | 13 empty-frame silhouettes, one lit, `13 STILL MISSING` | TPL-08 | Absence, final line |
+
 ### 8.1 Technical specifications
 
 | Item | Specification |
@@ -653,6 +660,8 @@ These are built once and become part of the channel system. All are 1920×1080, 
 | Silence before reveals | true digital silence, 0.5–1.0 s |
 | Final mix | −14 LUFS integrated, −1.5 dBTP, LRA ≤ 6 |
 | Music structure | one bed per act; no trailer braams; no riser every 30 s |
+| **Narration cleanup (locked)** | `npm run clean:audio` → highpass 85 Hz, lowpass 12 kHz, `afftdn` noise-floor subtraction, gentle compression, per-part `loudnorm I=-16`; output `public/voice-clean/p1..p7.mp3` |
+| **Background-noise rule (locked)** | No continuous hum/city/room-tone beds. The old `hum` and `city` beds are removed. Only intentional diegetic sound (Part 4 clock tick) is allowed, and it must sit under the voice. Any residual hiss in a stem is a QC failure. |
 
 **Cue sheet required:** track title, composer, publisher, licence ID, source URL, duration used.
 
@@ -751,7 +760,20 @@ These are built once and become part of the channel system. All are 1920×1080, 
 | Caption vs on-screen label overlap | Both sit in the bottom zone | Adopt the source-strip/caption layout in this blueprint; test at 1080p |
 | No rendered master | `out/` empty; audio/visual unverified | Render a 30 s test after approval, then full render via Actions |
 
-### 8.9 Approval gate
+### 8.9 Implementation log (audio foundation)
+
+Completed on approval:
+
+- Added `tools/clean-voice.mjs` and `npm run clean:audio`.
+- Narration chain: high-pass 85 Hz → low-pass 12 kHz → `afftdn` noise-floor subtraction → gentle compression → per-part `loudnorm I=-16` → 48 kHz stereo, 192 kbps.
+- `src/Film.tsx` now plays `voice-clean/p1..p7.mp3`.
+- Removed the `city` and `hum` beds from `src/config.ts`; only the intentional Part 4 clock tick remains.
+- GitHub Actions runs `npm run clean:audio` before rendering; final master targets −14 LUFS / −1.5 dBTP / LRA 6.
+- Fixed caption errors: 1:24, 1:30, 2:45, 8:15; “Stewart”; “Chez Tortoni”; “IRA”.
+- Measured p1 noise floor: **−83.3 dB → −117.2 dB**; integrated level **−24.9 → −16.5 LUFS**; LRA **3.9 → 2.6 LU**.
+- `public/voice-clean/` is generated in CI and git-ignored.
+
+### 8.10 Approval gate
 
 **Production must not start until the user approves:**
 

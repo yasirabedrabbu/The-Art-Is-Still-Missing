@@ -100,7 +100,7 @@ Remember the time.
 
 26
 00:01:01,800 --> 00:01:04,121
-30 in the morning.
+1:30 in the morning.
 
 27
 00:01:04,519 --> 00:01:07,139

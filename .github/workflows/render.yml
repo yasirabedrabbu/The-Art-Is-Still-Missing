@@ -44,6 +44,9 @@ jobs:
           test -f public/voice/p1.mp3
           test -f public/srt/p1.srt
 
+      - name: Clean narration audio (remove hiss/hum)
+        run: npm run clean:audio
+
       - name: Generate sound effects + music
         run: npm run sfx
 
@@ -58,10 +61,11 @@ jobs:
             --audio-codec=aac --audio-bitrate=320k \
             --concurrency=$(nproc) --overwrite $FRAMES
 
-      - name: Loudness normalize (-14 LUFS, true peak -1 dB)
+      - name: Loudness normalize (-14 LUFS, true peak -1.5 dB)
         run: |
+          test -f public/voice-clean/p1.mp3
           ffmpeg -y -i out/raw.mp4 -c:v copy \
-            -af loudnorm=I=-14:TP=-1:LRA=7 \
+            -af loudnorm=I=-14:TP=-1.5:LRA=6 \
             -c:a aac -b:a 320k out/Unsealed-Archive-Art-Still-Missing.mp4
 
       - name: Upload rendered video

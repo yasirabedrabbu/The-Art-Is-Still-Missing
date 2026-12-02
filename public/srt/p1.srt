@@ -52,7 +52,7 @@ Let's start with the place where it happened.
 
 14
 00:00:34,810 --> 00:00:38,441
-The Isabella Stuart Gardner Museum in Boston looks like a
+The Isabella Stewart Gardner Museum in Boston looks like a
 
 15
 00:00:38,440 --> 00:00:39,530
@@ -60,7 +60,7 @@ palace from Venice.
 
 16
 00:00:39,850 --> 00:00:42,760
-Isabella Stuart Gardner built it more than a hundred years
+Isabella Stewart Gardner built it more than a hundred years
 
 17
 00:00:42,759 --> 00:00:43,050
@@ -140,5 +140,5 @@ is old, and the guards know it is not perfect.
 
 36
 00:01:27,820 --> 00:01:31,020
-24 in the morning, the side door buzzer rings.
+1:24 in the morning, the side door buzzer rings.
 

@@ -238,7 +238,7 @@ const Soundtrack: React.FC<{ jolts: number[]; G: (p: number, t: number) => numbe
     <Sequence from={Math.round(.35 * FPS)}><Audio src={staticFile('sfx/boom.wav')} volume={.28} /></Sequence>
     <Sequence from={Math.round(2.35 * FPS)}><Audio src={staticFile('sfx/lowtone.wav')} volume={.2} /></Sequence>
     <Sequence from={TOTAL - Math.round(2.6 * FPS)}><Audio src={staticFile('sfx/lownote.wav')} volume={.3} /></Sequence>
-    {PARTS.map((_, i) => <Sequence key={i} from={partStart[i]}><Audio src={staticFile(`voice/p${i + 1}.mp3`)} /></Sequence>)}
+    {PARTS.map((_, i) => <Sequence key={i} from={partStart[i]}><Audio src={staticFile(`voice-clean/p${i + 1}.mp3`)} /></Sequence>)}
     {SFX.map(([p, t, file, gain], i) => <Sequence key={i} from={Math.max(0, G(p, t) - LEAD)}><Audio src={staticFile(`sfx/${file}.wav`)} volume={gain} /></Sequence>)}
     {BEDS.map((b, i) => { const from = G(b.p, b.t0), len = G(b.p, b.t1) - from;
       return <Bed key={i} file={b.file} from={from} len={len} vol={f => b.g0 + (b.g1 - b.g0) * (f / len)} />; })}

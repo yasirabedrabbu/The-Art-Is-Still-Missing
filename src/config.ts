@@ -156,8 +156,6 @@ export const SFX: [number, number, string, number][] = [
 ];
 // looping beds: part, from, to, gain start, gain end
 export const BEDS: { file: string; p: number; t0: number; t1: number; g0: number; g1: number }[] = [
-  { file: 'city', p: 1, t0: 0, t1: 90, g0: .05, g1: .05 },
-  { file: 'tick', p: 4, t0: 12.8, t1: 79.6, g0: .02, g1: .11 },  // clock gets louder as hours pass
-  { file: 'hum', p: 5, t0: 0, t1: 14.1, g0: .07, g1: .07 },      // CRT hum on monitor shots only
-
+  { file: 'tick', p: 4, t0: 12.8, t1: 79.6, g0: .02, g1: .11 },  // intentional clock, Part 4 only
+  // City and hum beds removed: they read as background hiss under US narration.
 ];

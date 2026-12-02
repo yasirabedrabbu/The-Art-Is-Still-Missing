@@ -1,6 +1,6 @@
 1
 00:00:00,240 --> 00:00:03,200
-45 in the morning, the thieves leave.
+2:45 in the morning, the thieves leave.
 
 2
 00:00:03,680 --> 00:00:06,480
@@ -20,7 +20,7 @@ hours.
 
 6
 00:00:16,800 --> 00:00:20,400
-15 in the morning that the police are called.
+8:15 in the morning that the police are called.
 
 7
 00:00:20,800 --> 00:00:23,710
