@@ -14,8 +14,9 @@
 
 1. **Aspect ratio:** 16:9 only. No 2.39:1 letterbox. Any letterbox mention below is superseded.
 2. **Duplicate reward:** keep `$10,000,000 REWARD` in both Part 4 and Part 7. Do not change Part 7 to “STILL MISSING”.
-3. **Typography:** **Inter only.** No Fraunces, no new serif dependency. Where this document says “Fraunces”, read **Inter 600/700** with tighter tracking.
-4. **Stickers:** the existing `CaseSticker` polaroid/pin system stays as a channel signature. It must be audited for size, frequency, and collision before the visual build.
+3. **Typography:** **Inter only**, including display titles. No serif, no new font dependency.
+4. **Stickers:** removed. No word-triggered stickers and no `CaseSticker` overlays anywhere in the film. The evidence language is carried by plates, highlights, stamps, maps, and timelines instead. Do not reintroduce sticker overlays without a new owner decision.
+5. **Master encode:** CRF 20, JPEG intermediates 90, grain opacity 0.16 at ~15 fps cadence, audio 256 kbps, `+faststart`. Target delivery 350–550 MB at 1080p60; quality is still above YouTube's 12 Mbps recommendation.
 
 ---
 
@@ -222,7 +223,7 @@ Observed from the current project files:
 | **Adopt** | Persistent small logo top-left | Yes — during film, at 70% opacity |
 | **Adopt** | Long readable holds | Yes — but cap full-frame text at 8 s |
 | **Adopt** | −14 LUFS delivery | Yes — already in our render pipeline |
-| **Conflict** | Bengali display serif | No — use English editorial serif |
+| **Conflict** | Bengali display serif | No — use Inter 700 display instead |
 | **Conflict** | De Jure logo / name / exact palette | No — our mark and palette |
 | **Conflict** | Green CTA pills | No — gold/crimson only |
 | **Conflict** | Long (~75-second) CTA tail | No — 3–5 s outro + standard end screen |
@@ -286,19 +287,19 @@ Rules:
 
 | Level | Face | Weight / size | Usage |
 |---|---|---|---|
-| Display | **Fraunces** (or licensed equivalent: Canela / Editorial New) | 600, 84–128 px | Chapter titles, pull-quotes |
-| Secondary display | Fraunces | 400 italic, 44–56 px | Pull-quote attributions, dates |
+| Display | **Inter** (locked) | 700, 84–128 px, tracking −2% | Chapter titles, pull-quotes |
+| Secondary display | Inter | 600, 44–56 px, +2% tracking | Pull-quote attributions, dates |
 | UI / labels | **Inter** | 500, 18–24 px, +8–14% tracking, uppercase | File tabs, source strips, lower thirds |
 | Captions | Inter | 400/500, 42–46 px, 1.35 line height | Burned-in English captions |
 | Numerals | Inter tabular | 500 | Timelines, reward ladder, counters |
 
 Rules:
-- Maximum two families. No all-caps serif paragraphs.
+- One family only: **Inter**. No serif, no new font dependency in this build.
 - Title case for chapter titles; uppercase only for metadata.
 - Captions: sentence case, US spelling, two lines max, 42 px, white with a soft black shadow (no heavy stroke).
 - Do not animate captions word-by-word. Fade the block in/out over 4–6 frames; highlight at most one key term in gold, and only when the narration stresses it.
 
-**Licensing note:** Fraunces is open source (SIL OFL). If the channel prefers a licensed face, substitute only after approval; do not ship an unlicensed font.
+**Licensing note:** Inter is open source (SIL OFL). No licensing step is required for this build.
 
 ### 3.5 Footage direction
 
@@ -314,13 +315,13 @@ Reduce the current reliance on fog/rain/dust on every shot. Atmosphere should co
 **Reusable systems (built once, used across all seven parts):**
 
 1. **File Tab** — top-right, `CASE FILE 001 · FILE 03 / 07`, with a thin gold progress rule.
-2. **Chapter Card** — crimson kicker, 2 px gold rule, serif title, one-line subtitle.
+2. **Chapter Card** — crimson kicker, 2 px gold rule, Inter 700 title, one-line subtitle.
 3. **Evidence Frame** — document plate with soft shadow, 1° rotation, source strip, optional highlight layer.
 4. **Marker** — yellow block wipe on a phrase; red hand-drawn ellipse on a name/number.
 5. **Stamp** — crimson rubber stamp with 2-frame impact and 0.6° rotation.
 6. **Connector Map** — gold nodes and lines for timelines, authority chains, and suspect/case links.
 7. **Number Counter** — tabular numerals count up for money, years, minutes.
-8. **Quote Card** — kicker, rule, large serif quote, attribution.
+8. **Quote Card** — kicker, rule, large Inter 700 quote, attribution.
 9. **Reason Card** — numbered gold tab + short claim + evidence thumbnail.
 10. **Open Question** — end-of-part bridge card, 2.5 s, single line.
 11. **Lower Third** — name/role/date plate, slide 16 px, never over a face.
@@ -401,7 +402,7 @@ Cold, procedural, quiet. The viewer should feel **close to the paper** and **far
 | P1-1 | 0:04–0:08 | “March 18, 1990. Boston.” | Museum exterior at night, rain on stone, one lit window | EXIST (`foggy`, `court`) + RECON | Wide 16:9, subject lower third, negative sky | Location lower third: `BOSTON · 1:24 A.M.` | Hard cut on “Boston”; 4 s push | City bed in, distant siren | STD + RECON |
 | P1-2 | 0:08–0:11.6 | “Two men in police uniforms ring the night bell of a museum.” | Macro of a finger pressing a brass buzzer; breath on glass | EXIST (`bell`) + RECON | Macro 1.9×, buzzer on right third | Red circle draws around the button after press | Hard cut; 3.6 s hold | Diegetic buzzer, coat rustle | STD + RECON |
 | P1-3 | 0:11.6–0:20.4 | “81 minutes later, they are gone. And they take 13 works of art worth hundreds of millions of dollars.” | Empty gilded frames on a dark wall; one spotlight | EXIST (`frame`, `spot`) | Wide, frames on thirds, deep shadow | `TPL-08` counter 0→13 lower-left; `81 MIN` small annotation | Match cut frame→frame; 8.8 s slow pull | Low drone; clock tick enters | STD |
-| P1-4 | 0:20.4–0:29.7 | “More than 36 years later, nothing has been found. The empty frames still hang… the FBI says it knows who did it.” | Slow lateral move across empty frames; dust in light | EXIST (`corridor`, `dust`) | 2.39-style wide crop inside 16:9, frames repeating | `TPL-07` timeline draws 1990→2026 under the frames | 9.3 s, no cut; dissolve 12 f at end | Drone swell; tick continues | STD |
+| P1-4 | 0:20.4–0:29.7 | “More than 36 years later, nothing has been found. The empty frames still hang… the FBI says it knows who did it.” | Slow lateral move across empty frames; dust in light | EXIST (`corridor`, `dust`) | Wide cinematic crop inside 16:9, frames repeating | `TPL-07` timeline draws 1990→2026 under the frames | 9.3 s, no cut; dissolve 12 f at end | Drone swell; tick continues | STD |
 | P1-5 | 0:29.7–0:36.5 | “So why is the art still missing? This is unsealed archive, evidence first, rumors last.” | Master evidence board: 13 work thumbnails, red strings, empty centre pin | EXIST (`cork`, `bundle`) + MG | Top-down board, centre negative space for title | `TPL-06` pins drop, strings draw; title `WHY IS IT STILL MISSING?` | 6.8 s hold; hard cut out | Pin presses, paper, low bed | STD |
 | P1-6 | 0:36.5–0:47.3 | “The Isabella Stewart Gardner Museum in Boston looks like a palace from Venice.” | Museum courtyard / Venetian loggia, archival colour | ARCH + STOCK | Wide, architecture symmetry, warm lamps | `TPL-11` lower third: `ISABELLA STEWART GARDNER MUSEUM · BOSTON` | 10.8 s slow push; dissolve from board | Room tone, distant traffic | STD |
 | P1-7 | 0:47.3–1:08.8 | “Isabella Stewart Gardner built it… opened to the public in 1903… she said it was for the education and enjoyment of the public forever… She lived inside the museum until she died there in 1924.” | Portrait of Gardner; museum interior; the will document | ARCH + DOC | Portrait on left third, document inserts right; will full-bleed at end | `TPL-04` highlight “forever”; date strip `1903 → 1924`; `TPL-03` document plate | 3 cuts on dates; 8 s will hold | Paper, pen, quiet room | STD |
@@ -492,7 +493,7 @@ These are built once and become part of the channel system. All are 1920×1080, 
 
 | ID | Template | Spec | Animation | Reuse | Priority |
 |---|---|---|---|---|---|
-| TPL-01 | Chapter Card | Navy field; crimson kicker 22 px; 2 px gold rule 420 px; Fraunces 104 px title; Inter 24 px subtitle | Kicker fade 8 f → rule draw 14 f → title rise 12 px / 18 f → subtitle fade 10 f | Every part | P0 |
+| TPL-01 | Chapter Card | Navy field; crimson kicker 22 px; 2 px gold rule 420 px; Inter 700 104 px title; Inter 24 px subtitle | Kicker fade 8 f → rule draw 14 f → title rise 12 px / 18 f → subtitle fade 10 f | Every part | P0 |
 | TPL-02 | File Tab / Progress | Top-right; `CASE FILE 001` + `FILE 03 / 07`; 1 px gold rule; 18 px Inter | Number crossfade; rule fills 0→100% across the part | Every part | P0 |
 | TPL-03 | Evidence Plate | Document/photo on charcoal; 1° rotation; 24 px shadow; source strip bottom-left | Push 1.00→1.04; plate settle 0.4° over 20 f | Documents, photos | P0 |
 | TPL-04 | Highlight Marker | Yellow block at 18% opacity behind a phrase; optional red underline | Wipe 10 f with 2 px overshoot; stays for 2 s | Documents, quotes | P0 |
@@ -500,8 +501,8 @@ These are built once and become part of the channel system. All are 1920×1080, 
 | TPL-06 | Connector Map | Gold 1.5 px lines; 8 px nodes; Inter labels; navy field | Lines draw 14–24 f; nodes pop 6 f; labels fade 8 f | Maps, timelines, case links | P0 |
 | TPL-07 | Timeline / Ladder | Horizontal baseline; year ticks; gold rungs; cream labels | Build left→right; active tick brightens | Part 4, 7 | P0 |
 | TPL-08 | Number Counter | Inter tabular 64–120 px; optional `$`, `%`, unit | Count 0→value over 30–60 f; no bounce | Money, years, minutes | P0 |
-| TPL-09 | Quote Card | Navy field; crimson kicker; 2 px gold rule; Fraunces 72–96 px quote; 20 px attribution | Line-by-line fade 12 f stagger | Part 5, 6, 7 | P1 |
-| TPL-10 | Bridge / Open Question | Full navy; 24 px gold label `OPEN QUESTION`; one line Fraunces 56 px | Fade in 10 f; hold 2 s; fade out 8 f | End of parts | P0 |
+| TPL-09 | Quote Card | Navy field; crimson kicker; 2 px gold rule; Inter 700 72–96 px quote; 20 px attribution | Line-by-line fade 12 f stagger | Part 5, 6, 7 | P1 |
+| TPL-10 | Bridge / Open Question | Full navy; 24 px gold label `OPEN QUESTION`; one line Inter 600 56 px | Fade in 10 f; hold 2 s; fade out 8 f | End of parts | P0 |
 | TPL-11 | Lower Third | Charcoal plate 42% opacity; Inter 20 px name, 16 px role/date; 12 px gold bar | Slide 16 px / 10 f; fade 8 f | Names, places | P1 |
 | TPL-12 | End Card | Navy; mark; `CASE UNRESOLVED.`; subscribe; next-video slot | Fade 12 f; rule draw | Every video | P0 |
 | TPL-13 | Caption System | Inter 42 px; 2 lines max; white; soft shadow; 84 px bottom safe | Block fade 4 f; one gold term max | Every video | P0 |
@@ -592,7 +593,7 @@ These are built once and become part of the channel system. All are 1920×1080, 
 
 - The Gardner heist is familiar to US true-crime audiences; do not over-explain the museum, but do explain the **will** and the **empty frames** because they carry the emotional thesis.
 - Replace the reference's Bangladeshi legal/news context with **US institutions**: FBI, Boston Police, US Attorney's Office, museum trustees.
-- Use US editorial conventions: a high-contrast serif, generous margins, restrained captions. Avoid the reference's South Asian news-card layouts and green CTA pills.
+- Use US editorial conventions: tight Inter display, generous margins, restrained captions. Avoid the reference's South Asian news-card layouts and green CTA pills.
 - Keep the film's point of view **American but not parochial**: Boston-specific detail, national stakes.
 - Accessibility: captions at 42 px, contrast ≥ 4.5:1, no flashing above 3 Hz, no text over faces, 5% title-safe margins.
 
@@ -615,7 +616,7 @@ These twelve frames define the visual grammar. An editor or another AI account s
 | SB | Time | Frame description | Template | Must show |
 |---|---|---|---|---|
 | SB-01 | 0:00 | Top-down 1990 newspaper on dark table, lamp pool, file folder entering frame | TPL-03 | Date, paper texture, no logo yet |
-| SB-02 | 0:02 | Title card: `THE ART IS STILL MISSING`, `A CASE FILE IN SEVEN PARTS` | TPL-01 variant | Serif title, gold rule, mark |
+| SB-02 | 0:02 | Title card: `THE ART IS STILL MISSING`, `A CASE FILE IN 7 PARTS` | TPL-01 variant | Inter 700 title, gold rule, mark |
 | SB-03 | 0:12 | Wall of empty gilt frames, one spotlight, dust | — | Absence, warm gold, deep navy |
 | SB-04 | 0:30 | Evidence board: 13 thumbnails, red strings, empty centre pin | TPL-06 | 13 works, centre title |
 | SB-05 | 1:32 | Chapter card `FILE 01 · THE NIGHT BELL` | TPL-01 | Kicker, rule, title, file tab |
@@ -632,15 +633,16 @@ These twelve frames define the visual grammar. An editor or another AI account s
 | Item | Specification |
 |---|---|
 | Resolution | 1920×1080 |
-| Aspect ratio | 16:9 (letterbox decision pending — see 8.8) |
+| Aspect ratio | 16:9 (locked) |
 | Frame rate | 60 fps (channel standard); motion designed with 24 fps cadence for filmic feel |
 | Colour | Rec.709, 8-bit delivery; grade in linear or DaVinci wide gamut if available |
-| Video codec | H.264 High Profile, 2-pass or CRF 16–18; 20–28 Mbps VBR |
-| Audio codec | AAC-LC 320 kbps, 48 kHz, stereo |
+| Video codec | H.264 High Profile, CRF 20 (single-pass), JPEG intermediates at 90 |
+| Delivery size | ~350–550 MB for 9:51 at 1080p60 (measured baseline 1010 MB at CRF 16) |
+| Audio codec | AAC-LC 256 kbps, 48 kHz, stereo |
 | Loudness | −14 LUFS integrated; LRA ≤ 6 LU; true peak ≤ −1.5 dBTP |
 | Captions | Burned-in English + sidecar `.srt` for accessibility |
 | Safe areas | 5% title safe; 10% bottom safe for YouTube UI |
-| Runtime | 9:30–10:15 target |
+| Runtime | 9:30–10:15 target (current cut 9:51) |
 | Render | GitHub Actions workflow; no local render without approval |
 | Deliverables | `final.mp4`, `final.srt`, thumbnail candidates, `LICENSE_LOG.csv` updated |
 
@@ -730,20 +732,16 @@ These twelve frames define the visual grammar. An editor or another AI account s
 
 ### 8.6 Pending inputs and dependencies
 
+**Decided (do not reopen):** reference is `gdhd.mp4`; part titles approved; Inter only; 16:9; both `$10,000,000 REWARD` cards stay; existing VO/SRT reused; runtime 9:51 accepted; word-triggered stickers removed.
+
 | # | Item | Why it matters | Owner | Status |
 |---|---|---|---|---|
-| 1 | Confirm `gdhd.mp4` is the intended reference | All analysis is based on it | User | **Pending** |
-| 2 | Approve the new on-screen part titles | They are new copy, not narration | User | **Pending** |
-| 3 | Approve serif font (Fraunces or licensed alternative) | Typography is the biggest visual change | User | **Pending** |
-| 4 | Letterbox: 16:9 vs 2.39:1 | Affects every composition | User | **Pending** |
-| 5 | Duplicate `$10,000,000 REWARD` (Part 4 + Part 7) | Both are narratively justified; decide keep/vary/cut | User | **Pending** |
-| 6 | Music licence / composer | Cannot mix without cleared tracks | User | **Pending** |
-| 7 | Archive licences: newspaper scans, museum images, 2013 press footage | Legal exposure | User | **Pending** |
-| 8 | Narration: reuse existing VO or re-record | Existing SRT is approved; re-record changes timing | User | **Pending** |
-| 9 | Final runtime target | 9:30 vs 10:15 changes hold lengths | User | **Pending** |
-| 10 | End-screen / next-video slot | Needed for TPL-12 | User | **Pending** |
-| 11 | YouTube title/description/thumbnail brief | Not production-blocking, but needed at handoff | User | **Pending** |
-| 12 | Whether to keep the five jolt moments | They are a channel signature but can feel trailer-like | User | **Pending** |
+| 1 | Music licence / composer | Cannot mix without cleared tracks | User | **Pending** |
+| 2 | Archive licences: newspaper scans, museum images, 2013 press footage | Legal exposure | User | **Pending** |
+| 3 | End-screen / next-video slot | Needed for the end card | User | **Pending** |
+| 4 | YouTube title/description/thumbnail brief | Not production-blocking, but needed at handoff | User | **Pending** |
+| 5 | Whether to keep the five jolt moments | They are a channel signature but can feel trailer-like | User | **Pending** |
+| 6 | Confirm final render size target | Current settings target 350–550 MB; CRF 22 would go lower | User | **Pending** |
 
 ### 8.7 Assumptions (explicit)
 
@@ -752,20 +750,18 @@ These twelve frames define the visual grammar. An editor or another AI account s
 3. The existing project assets (`public/img`, `public/clip`, `public/sfx`, `public/voice`) are cleared for use.
 4. The channel renders via GitHub Actions; no local render is required.
 5. US English is the primary language; burned-in captions are required.
-6. 16:9 is the default until the letterbox decision is made.
+6. 16:9 is locked; no letterbox.
 7. All new on-screen titles and labels are production copy, subject to approval, not narration.
 8. No new factual claims will be added; the film's factual scope stays inside the existing SRT.
 
-### 8.8 Known unresolved issues carried over
+### 8.8 Known unresolved issues
 
 | Issue | Current state | Recommendation |
 |---|---|---|
-| Duplicate reward text | `$10,000,000 REWARD` at Part 4 (5:17) and Part 7 (9:32) | Keep Part 4 as the fact; at Part 7 use `STILL MISSING · $10,000,000` to avoid repetition |
-| Letterbox | `LETTERBOX = false`; 2.39 bars are half-wired | Decide before asset framing; if true, reframe documents inside the bars |
-| Hardcoded “07 PARTS” | Intro/outro say “07 PARTS” while the counter is dynamic | Make both read from `PARTS.length` |
-| Caption typos | Missing hours, “Stuart,” “Tourtoni,” “ira” | Fix in SRT before any render |
 | Caption vs on-screen label overlap | Both sit in the bottom zone | Adopt the source-strip/caption layout in this blueprint; test at 1080p |
 | No rendered master | `out/` empty; audio/visual unverified | Render a 30 s test after approval, then full render via Actions |
+| Sticker overlays | Removed from code; no word-triggered stickers remain | Keep removed; if a fixed beat needs one, decide it explicitly |
+| File size | 1010 MB baseline at CRF 16 | New settings target 350–550 MB; verify on the next Actions run |
 
 ### 8.9 Implementation log (audio foundation)
 
@@ -780,27 +776,24 @@ Completed on approval:
 - Measured p1 noise floor: **−83.3 dB → −117.2 dB**; integrated level **−24.9 → −16.5 LUFS**; LRA **3.9 → 2.6 LU**.
 - `public/voice-clean/` is generated in CI and git-ignored.
 
-### 8.10 Approval gate
+### 8.10 Status gate
 
-**Production must not start until the user approves:**
+**Approved and locked:** reference, creative direction, part titles, Inter-only typography, 16:9, duplicate reward kept, sticker removal, encode settings.
 
-- [ ] The reference identification (`gdhd.mp4`).
-- [ ] The “Evidence Room” creative direction.
-- [ ] The new part titles.
-- [ ] The typography change (serif + Inter).
-- [ ] The letterbox decision.
-- [ ] The duplicate-reward treatment.
-- [ ] The asset sourcing plan and music licence path.
+**Still needed before publishing:**
 
-**After approval, the build order is:**
+- [ ] Cleared music and archive licences.
+- [ ] End-screen / next-video slot.
+- [ ] Decision on the five jolt moments.
+- [ ] A verified render from GitHub Actions (size and A/V QC).
+- [ ] YouTube title, description, thumbnail.
 
-1. Fix SRT typos and lock narration timing.
-2. Build TPL-01/02/03/05/06/07/10/12/13/14.
-3. Assemble Part 1 and Part 7 as pilot acts (strongest opening and close).
-4. Review pilot stills and a 30 s motion test.
-5. Build Parts 2–6.
-6. Mix audio; run QC checklist.
-7. Render via GitHub Actions; review; publish.
+**Build order from here:**
+
+1. Visual templates (TPL-01/02/03/05/06/07/10/12/13/14).
+2. Part 1 and Part 7 pilot acts; review stills plus a 30 s motion test.
+3. Parts 2–6.
+4. Mix, QC checklist, Actions render, publish.
 
 ---
 
@@ -819,7 +812,7 @@ Completed on approval:
 
 - Navy / charcoal / cream / gold / crimson palette.
 - Top-left channel mark, top-right file tab, bottom captions.
-- Serif display + Inter metadata.
+- Inter 700 display + Inter metadata.
 - Evidence-first voice; no fabricated documents.
 - `RECONSTRUCTION` disclosure on AI footage.
 - −14 LUFS, −1.5 dBTP delivery.
