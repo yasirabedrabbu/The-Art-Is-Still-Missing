@@ -56,8 +56,8 @@ jobs:
           FR="${{ github.event.inputs.frames }}"
           if [ -n "$FR" ]; then FRAMES="--frames=$FR"; else FRAMES=""; fi
           npx remotion render src/index.ts Film out/raw.mp4 \
-            --codec=h264 --crf=16 --pixel-format=yuv420p \
-            --image-format=jpeg --jpeg-quality=95 \
+            --codec=h264 --crf=20 --pixel-format=yuv420p \
+            --image-format=jpeg --jpeg-quality=90 \
             --audio-codec=aac --audio-bitrate=320k \
             --concurrency=$(nproc) --overwrite $FRAMES
 
@@ -66,7 +66,8 @@ jobs:
           test -f public/voice-clean/p1.mp3
           ffmpeg -y -i out/raw.mp4 -c:v copy \
             -af loudnorm=I=-14:TP=-1.5:LRA=6 \
-            -c:a aac -b:a 320k out/Unsealed-Archive-Art-Still-Missing.mp4
+            -c:a aac -b:a 256k -movflags +faststart \
+            out/Unsealed-Archive-Art-Still-Missing.mp4
 
       - name: Upload rendered video
         uses: actions/upload-artifact@v4

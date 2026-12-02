@@ -10,6 +10,13 @@
 
 > This document is self-contained. It assumes the reader has not seen the previous conversation.
 
+### DECISIONS LOCKED BY OWNER (read this before the rest)
+
+1. **Aspect ratio:** 16:9 only. No 2.39:1 letterbox. Any letterbox mention below is superseded.
+2. **Duplicate reward:** keep `$10,000,000 REWARD` in both Part 4 and Part 7. Do not change Part 7 to “STILL MISSING”.
+3. **Typography:** **Inter only.** No Fraunces, no new serif dependency. Where this document says “Fraunces”, read **Inter 600/700** with tighter tracking.
+4. **Stickers:** the existing `CaseSticker` polaroid/pin system stays as a channel signature. It must be audited for size, frequency, and collision before the visual build.
+
 ---
 
 ## 0. EXECUTIVE SUMMARY

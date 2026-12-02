@@ -28,20 +28,37 @@ const useCues = () => {
   return cues;
 };
 const snap = (cues: Cue[], t: number, tol = .25) => { let b = t, d = tol; for (const c of cues) { const x = Math.abs(c.s - t); if (x < d) { d = x; b = c.s; } } return b; };
-const STICKER_TRIGGERS: { word: string; image: string; side: 'left' | 'right' }[] = [
-  { word: '81 minutes', image: 'court', side: 'right' },
-  { word: 'empty frame', image: 'frame', side: 'left' },
-  { word: 'break-in', image: 'doorway', side: 'right' },
-  { word: 'security', image: 'crt', side: 'left' },
-  { word: 'reward', image: 'cork', side: 'right' },
-  { word: 'missing', image: 'dust', side: 'left' },
-  { word: 'museum', image: 'court', side: 'right' },
-  { word: 'gallery', image: 'frame', side: 'left' },
-  { word: 'painting', image: 'dust', side: 'right' },
-  { word: 'dutch room', image: 'court', side: 'left' },
-  { word: 'footage', image: 'crt', side: 'right' },
-  { word: 'cctv', image: 'crt', side: 'right' },
+type StickerTrigger = { word: string; image: string; side: 'left' | 'right'; priority: number };
+const STICKER_TRIGGERS: StickerTrigger[] = [
+  { word: 'reward', image: 'cork', side: 'right', priority: 1 },
+  { word: 'empty frame', image: 'frame', side: 'left', priority: 2 },
+  { word: '81 minutes', image: 'court', side: 'right', priority: 3 },
+  { word: 'dutch room', image: 'court', side: 'left', priority: 4 },
+  { word: 'security', image: 'crt', side: 'left', priority: 5 },
+  { word: 'footage', image: 'crt', side: 'right', priority: 6 },
+  { word: 'cctv', image: 'crt', side: 'right', priority: 7 },
+  { word: 'video', image: 'crt', side: 'right', priority: 8 },
+  { word: 'door', image: 'doorway', side: 'right', priority: 9 },
+  { word: 'handcuffs', image: 'handcuffs', side: 'left', priority: 10 },
+  { word: 'craigslist', image: 'laptop', side: 'right', priority: 11 },
+  { word: 'yacht', image: 'yacht', side: 'right', priority: 12 },
+  { word: 'book', image: 'book', side: 'left', priority: 13 },
+  { word: 'missing', image: 'dust', side: 'left', priority: 14 },
+  { word: 'inside job', image: 'desk', side: 'right', priority: 15 },
 ];
+
+// Max two stickers per part, one per image, strongest cues first.
+const stickerPlan = (part: Cue[]): Set<number> => {
+  const best = new Map<string, { idx: number; priority: number }>();
+  part.forEach((cue, idx) => {
+    const text = cue.text.toLowerCase();
+    const trig = STICKER_TRIGGERS.find(t => text.includes(t.word));
+    if (!trig) return;
+    const prev = best.get(trig.image);
+    if (!prev || trig.priority < prev.priority) best.set(trig.image, { idx, priority: trig.priority });
+  });
+  return new Set([...best.values()].sort((a, b) => a.priority - b.priority).slice(0, 2).map(x => x.idx));
+};
 
 // ---------- layout: cuts land on SRT cues, dissolves overlap, no repeated move twice in a row ----------
 const FLIP: Record<Move, Move> = { panL: 'panR', panR: 'panL', slideL: 'slideR', slideR: 'slideL', push: 'pull', pull: 'push', macro: 'macro' };
@@ -102,7 +119,11 @@ const Captions: React.FC<{ cues: Cue[][] }> = ({ cues }) => {
   const progress = interpolate(t, [c.s, c.e], [0, 1], C);
   const local = f - Math.floor((partStart[pi] + c.s * FPS - 5));
   const alpha = interpolate(t, [c.e, c.e + .2], [1, 0], C);
-  const sticker = STICKER_TRIGGERS.find(x => c.text.toLowerCase().includes(x.word));
+  const partCues = cues[pi];
+  const cueIndex = partCues.indexOf(c);
+  const stickerIdx = stickerPlan(partCues);
+  const sticker = stickerIdx.has(cueIndex) ? STICKER_TRIGGERS.find(x => c.text.toLowerCase().includes(x.word)) : undefined;
+  const cueStart = partStart[pi] + c.s * FPS;
   return (
     <>
       <AbsoluteFill style={{ justifyContent: 'flex-end', alignItems: 'center', padding: '0 110px 84px', pointerEvents: 'none', opacity: alpha }}>
@@ -121,7 +142,7 @@ const Captions: React.FC<{ cues: Cue[][] }> = ({ cues }) => {
           })}
         </div>
       </AbsoluteFill>
-      {sticker && <CaseSticker image={sticker.image} side={sticker.side} />}
+      {sticker && <CaseSticker image={sticker.image} side={sticker.side} local={f - cueStart} dur={(c.e - c.s) * FPS} />}
     </>
   );
 };
@@ -202,21 +223,21 @@ const Outro: React.FC = () => {
   );
 };
 
-const CaseSticker: React.FC<{ image: string; side?: 'left' | 'right' }> = ({ image, side = 'right' }) => {
-  const f = useCurrentFrame();
+const CaseSticker: React.FC<{ image: string; side?: 'left' | 'right'; local: number; dur: number }> = ({ image, side = 'right', local, dur }) => {
   const { fps } = useVideoConfig();
-  const a = spring({ frame: f - 4, fps, config: { damping: 15, stiffness: 150 } });
-  const x = side === 'right' ? 72 : -72;
+  const a = spring({ frame: local - 4, fps, config: { damping: 15, stiffness: 150 } });
+  const out = interpolate(local, [dur - 8, dur], [1, 0], C);
+  const x = side === 'right' ? 80 : -80;
   return (
     <div style={{
-      position: 'absolute', top: '18%', [side]: 70, width: 330, padding: 12,
+      position: 'absolute', top: '16%', [side]: 64, width: 380, padding: 13,
       background: 'rgba(239, 228, 198, .96)', color: '#171512',
-      border: '2px solid #171512', boxShadow: '9px 11px 0 rgba(0,0,0,.3)',
+      border: '2px solid #171512', boxShadow: '11px 13px 0 rgba(0,0,0,.3)',
       clipPath: 'polygon(2% 1%, 98% 0, 100% 96%, 94% 100%, 72% 98%, 48% 100%, 25% 98%, 1% 100%, 0 5%)',
-      opacity: a, transform: `translateX(${(1 - a) * x}px) rotate(${side === 'right' ? 3 : -3}deg)`,
+      opacity: a * out, transform: `translateX(${(1 - a) * x}px) rotate(${side === 'right' ? 3 : -3}deg)`,
     }}>
       <div style={{ position: 'absolute', top: 8, left: '50%', width: 22, height: 22, borderRadius: '50%', background: '#9b252b', border: '3px solid #57151a', boxShadow: '0 2px 4px rgba(0,0,0,.5)', zIndex: 2 }} />
-      <div style={{ height: 190, overflow: 'hidden', clipPath: 'polygon(2% 3%, 96% 0, 100% 94%, 94% 100%, 5% 97%, 0 6%)' }}>
+      <div style={{ height: 215, overflow: 'hidden', clipPath: 'polygon(2% 3%, 96% 0, 100% 94%, 94% 100%, 5% 97%, 0 6%)' }}>
         <Img src={staticFile(`img/${image}.jpg`)} style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'grayscale(.35) contrast(1.12)' }} />
       </div>
     </div>

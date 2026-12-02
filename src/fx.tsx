@@ -7,8 +7,8 @@ const GRAIN_SVG = `<svg xmlns='http://www.w3.org/2000/svg' width='512' height='5
 const GRAIN = `url("data:image/svg+xml;utf8,${encodeURIComponent(GRAIN_SVG)}")`;
 
 export const Grain: React.FC<{ opacity: number }> = ({ opacity }) => {
-  const f = useCurrentFrame(), k = Math.floor(f / 2.5); // ~24 fps film cadence
-  return <AbsoluteFill style={{ backgroundImage: GRAIN, backgroundSize: '512px', backgroundPosition: `${random(`gx${k}`) * 512}px ${random(`gy${k}`) * 512}px`, mixBlendMode: 'overlay', opacity }} />;
+  const f = useCurrentFrame(), k = Math.floor(f / 4); // ~15 fps cadence: same film feel, far less bitrate
+  return <AbsoluteFill style={{ backgroundImage: GRAIN, backgroundSize: '640px', backgroundPosition: `${random(`gx${k}`) * 640}px ${random(`gy${k}`) * 640}px`, mixBlendMode: 'overlay', opacity }} />;
 };
 
 // ONE adjustment layer for the whole video
@@ -18,7 +18,7 @@ export const Look: React.FC<{ children: React.ReactNode }> = ({ children }) => (
     <AbsoluteFill style={{ background: '#0d1f24', mixBlendMode: 'lighten', opacity: .16 }} />   {/* gray/teal shadows */}
     <AbsoluteFill style={{ background: '#ffb05a', mixBlendMode: 'soft-light', opacity: .14 }} /> {/* warm amber highlights */}
     <AbsoluteFill style={{ background: 'radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.6) 100%)' }} />
-    <Grain opacity={.26} />
+    <Grain opacity={.16} />
     {LETTERBOX && (<>
       <div style={{ position: 'absolute', left: 0, right: 0, top: 0, height: (H - W / 2.39) / 2, background: '#000' }} />
       <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: (H - W / 2.39) / 2, background: '#000' }} />
